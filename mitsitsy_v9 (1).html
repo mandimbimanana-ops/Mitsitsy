@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mitsitsy — Commander · −7% · −60% transport</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#F46A1F;--or2:#C4521A;--or3:#FFF0E6;--or4:#FFE4CC;
+  --noir:#0F0F0F;--noir2:#1C1C1C;--noir3:#2A2A2A;
+  --gris:#6B6B6B;--gris2:#A0A0A0;
+  --fond:#F5F3F0;--blanc:#FFFFFF;--bord:#E4DED6;
+  --vert:#1A7A4A;--vert2:#E8F5EE;--vert3:#5DC88A;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito',sans-serif;background:var(--fond);color:var(--noir);max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+
+/* HEADER */
+.hdr{background:var(--noir);padding:14px 18px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:300;border-bottom:2.5px solid var(--or)}
+.hdr-back{color:var(--or);font-size:.9rem;cursor:pointer;padding:6px 8px 6px 0;display:none;font-family:'Sora',sans-serif;font-weight:700}
+.hdr-back.on{display:block}
+.hdr-logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;letter-spacing:-.5px}
+.hdr-logo em{color:var(--or);font-style:normal}
+.hdr-step{margin-left:auto;font-family:'Sora',sans-serif;font-size:.68rem;font-weight:700;color:var(--gris2);letter-spacing:1px}
+.hdr-step b{color:var(--or)}
+
+/* SCREENS */
+.scr{display:none;animation:sIn .28s ease;padding-bottom:40px}
+.scr.on{display:block}
+@keyframes sIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ── ÉCRAN 1 : COMMANDE ── */
+.intro{background:var(--noir);padding:18px 18px 14px;position:relative;overflow:hidden}
+.intro::after{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(244,106,31,.15),transparent 70%);pointer-events:none}
+.intro-tag{display:inline-flex;align-items:center;gap:5px;background:var(--or);color:#fff;font-family:'Sora',sans-serif;font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+.intro-h{font-family:'Sora',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;line-height:1.3;margin-bottom:3px}
+.intro-s{font-size:.78rem;color:var(--gris2)}
+
+.fields{padding:16px 18px 0}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.field-full{margin-bottom:10px}
+.flabel{font-family:'Sora',sans-serif;font-size:.65rem;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;display:block}
+.finput{width:100%;padding:11px 13px;border:1.5px solid var(--bord);border-radius:10px;font-family:'Nunito',sans-serif;font-size:.88rem;background:var(--blanc);color:var(--noir);outline:none;transition:border-color .2s}
+.finput:focus{border-color:var(--or)}
+
+/* ZONE */
+.zone-step{position:relative;margin-bottom:8px}
+.zone-search{width:100%;padding:11px 36px 11px 13px;border:1.5px solid var(--bord);border-radius:10px;font-family:'Nunito',sans-serif;font-size:.88rem;background:var(--blanc);color:var(--noir);outline:none;transition:border-color .2s}
+.zone-search:focus{border-color:var(--or)}
+.zone-search::placeholder{color:var(--gris2)}
+.zone-dropdown{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--blanc);border:1.5px solid var(--or);border-radius:10px;max-height:180px;overflow-y:auto;z-index:200;box-shadow:0 4px 16px rgba(0,0,0,.1);display:none}
+.zone-dropdown.on{display:block}
+.zone-opt{padding:11px 14px;font-size:.85rem;cursor:pointer;border-bottom:1px solid var(--bord);transition:background .15s}
+.zone-opt:last-child{border-bottom:none}
+.zone-opt:active{background:var(--or3)}
+.zone-opt b{color:var(--or)}
+.zone-selected{display:flex;align-items:center;gap:8px;background:var(--or3);border:1.5px solid var(--or);border-radius:10px;padding:10px 13px;font-size:.85rem;margin-bottom:8px}
+.zone-selected-txt{flex:1;font-family:'Sora',sans-serif;font-weight:600;font-size:.82rem}
+.zone-clear{color:var(--or2);font-size:.8rem;cursor:pointer;font-weight:700}
+.zone-badge{display:inline-flex;align-items:center;gap:4px;background:var(--vert2);border:1px solid var(--vert3);border-radius:6px;padding:2px 8px;font-size:.65rem;font-family:'Sora',sans-serif;font-weight:700;color:var(--vert);margin-top:4px}
+
+/* ECO BAR */
+.eco-bar{background:linear-gradient(135deg,var(--or2),var(--or));margin:14px 18px 0;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(244,106,31,.3)}
+.eco-label{font-size:.72rem;color:rgba(255,255,255,.8);margin-bottom:2px}
+.eco-sub{font-size:.62rem;color:rgba(255,255,255,.6)}
+.eco-total{font-family:'Sora',sans-serif;font-size:1.45rem;font-weight:800;color:#fff;line-height:1}
+
+/* BLOCS */
+.blocs{padding:14px 18px 0}
+.bloc{background:var(--blanc);border:1.5px solid var(--bord);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .2s}
+.bloc.has-checked{border-color:var(--or)}
+.bloc-head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;user-select:none}
+.bloc-icon{font-size:1.3rem;flex-shrink:0}
+.bloc-name{font-family:'Sora',sans-serif;font-size:.88rem;font-weight:700;flex:1}
+.bloc-count{font-family:'Sora',sans-serif;font-size:.68rem;font-weight:700;color:var(--or);background:var(--or3);padding:2px 8px;border-radius:20px;display:none}
+.bloc-count.on{display:block}
+.bloc-arrow{font-size:.75rem;color:var(--gris2);transition:transform .25s;margin-left:4px}
+.bloc.open .bloc-arrow{transform:rotate(180deg)}
+.bloc-cats{display:none;border-top:1px solid var(--bord)}
+.bloc.open .bloc-cats{display:block}
+
+.cat-item{border-bottom:1px solid #F5F2EE}
+.cat-item:last-child{border-bottom:none}
+.cat-head{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;transition:background .15s}
+.cat-head:active{background:var(--or3)}
+.cat-cb{width:20px;height:20px;border:2px solid var(--bord);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;font-size:.7rem;color:#fff}
+.cat-item.on .cat-cb{background:var(--or);border-color:var(--or)}
+.cat-ico{font-size:1.1rem;flex-shrink:0}
+.cat-info{flex:1}
+.cat-name{font-family:'Sora',sans-serif;font-size:.82rem;font-weight:600;margin-bottom:1px}
+.cat-desc{font-size:.7rem;color:var(--gris2)}
+.cat-eco{font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;color:var(--vert)}
+.cat-eco.off{color:var(--bord)}
+
+.cat-articles{display:none;background:#FAFAF8;border-top:1px solid var(--bord);padding:12px 16px}
+.cat-item.on .cat-articles{display:block}
+.art-title{font-family:'Sora',sans-serif;font-size:.65rem;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.art-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.art-row:last-child{margin-bottom:0}
+.art-label{flex:1;font-size:.8rem;color:var(--noir);line-height:1.3}
+.art-unit{font-size:.68rem;color:var(--gris2);margin-top:1px}
+.art-qty{width:72px;padding:8px 10px;border:1.5px solid var(--bord);border-radius:8px;font-family:'Nunito',sans-serif;font-size:.88rem;text-align:center;background:var(--blanc);outline:none;transition:border-color .2s;flex-shrink:0}
+.art-qty:focus{border-color:var(--or)}
+.art-price{font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;color:var(--or2);text-align:right;min-width:70px;flex-shrink:0}
+.art-price-market{font-size:.62rem;color:var(--gris2);text-decoration:line-through}
+
+/* DRAWER */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:400;display:none;align-items:flex-end}
+.drawer-overlay.on{display:flex;animation:fadeO .2s ease}
+@keyframes fadeO{from{opacity:0}to{opacity:1}}
+.drawer{background:var(--blanc);border-radius:20px 20px 0 0;width:100%;max-height:85vh;overflow-y:auto;padding:20px 18px 40px;animation:slideUp .3s cubic-bezier(.34,1.1,.64,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.drawer-handle{width:40px;height:4px;background:var(--bord);border-radius:99px;margin:0 auto 16px}
+.drawer-title{font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;margin-bottom:4px}
+.drawer-sub{font-size:.78rem;color:var(--gris2);margin-bottom:18px}
+.drawer-section{margin-bottom:16px}
+.drawer-section-title{font-family:'Sora',sans-serif;font-size:.68rem;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--bord)}
+.drawer-art-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.drawer-art-label{flex:1;font-size:.82rem;line-height:1.3}
+.drawer-art-unit{font-size:.68rem;color:var(--gris2)}
+.drawer-art-qty{width:72px;padding:9px 10px;border:1.5px solid var(--bord);border-radius:8px;font-family:'Nunito',sans-serif;font-size:.9rem;text-align:center;background:var(--blanc);outline:none;flex-shrink:0}
+.drawer-art-qty:focus{border-color:var(--or)}
+.drawer-art-price{font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;color:var(--or2);min-width:68px;text-align:right;flex-shrink:0}
+.drawer-note{background:var(--or3);border-radius:8px;padding:10px 12px;font-size:.75rem;color:var(--or2);margin-bottom:16px}
+.btn-drawer-close{width:100%;background:var(--or);color:#fff;border:none;border-radius:12px;padding:14px;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:8px}
+
+/* CTA */
+.cta{padding:16px 18px 8px}
+.btn-main{width:100%;background:var(--or);color:#fff;border:none;border-radius:12px;padding:16px;font-family:'Sora',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .1s;box-shadow:0 4px 14px rgba(244,106,31,.35)}
+.btn-main:active{transform:scale(.98);background:var(--or2)}
+.btn-main:disabled{background:var(--noir2);color:var(--gris2);box-shadow:none;cursor:pointer;border:1.5px solid var(--bord)}
+.btn-ghost{width:100%;background:transparent;color:var(--gris);border:1.5px solid var(--bord);border-radius:12px;padding:13px;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;margin-top:10px}
+
+/* ══════════════════════════════
+   MICRO-ÉCRAN — GARANTIES + JAUGES
+══════════════════════════════ */
+
+/* Hero garanties */
+.garanties-hero{
+  background:var(--noir);
+  padding:24px 18px 20px;
+  position:relative;
+  overflow:hidden;
+}
+.garanties-hero::before{
+  content:'';position:absolute;
+  left:-60px;bottom:-60px;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,106,31,.12),transparent 70%);
+  pointer-events:none;
+}
+
+.garanties-row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  margin-bottom:16px;
+}
+.garantie-bloc{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  padding:14px 10px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.garantie-bloc::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:2px;
+  background:var(--or);
+}
+.garantie-bloc.vert::after{background:var(--vert3)}
+.garantie-bloc.bleu::after{background:#5B9BD5}
+
+.g-pct{
+  font-family:'Sora',sans-serif;
+  font-size:1.6rem;
+  font-weight:900;
+  color:var(--or);
+  line-height:1;
+  margin-bottom:3px;
+  letter-spacing:-1px;
+}
+.garantie-bloc.vert .g-pct{color:var(--vert3)}
+.garantie-bloc.bleu .g-pct{color:#5B9BD5;font-size:1.1rem;letter-spacing:0}
+
+.g-label{
+  font-family:'Sora',sans-serif;
+  font-size:.6rem;
+  font-weight:700;
+  color:rgba(255,255,255,.6);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  line-height:1.3;
+  margin-bottom:4px;
+}
+.g-tag{
+  display:inline-block;
+  background:var(--or);
+  color:#fff;
+  font-family:'Sora',sans-serif;
+  font-size:.52rem;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:4px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+.garantie-bloc.vert .g-tag{background:var(--vert3);color:var(--noir)}
+.garantie-bloc.bleu .g-tag{background:#5B9BD5;color:#fff}
+
+/* Minimum garanti card */
+.min-card{
+  background:rgba(244,106,31,.12);
+  border:1px solid rgba(244,106,31,.3);
+  border-radius:12px;
+  padding:14px 16px;
+}
+.min-card-title{
+  font-family:'Sora',sans-serif;
+  font-size:.68rem;
+  font-weight:700;
+  color:rgba(255,255,255,.5);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+.min-row{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:5px 0;
+  font-size:.78rem;color:rgba(255,255,255,.6);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.min-row:last-child{border-bottom:none}
+.min-row.total{
+  color:#fff;
+  font-family:'Sora',sans-serif;
+  font-weight:800;
+  font-size:.92rem;
+  padding-top:10px;
+  margin-top:4px;
+  border-top:1px solid rgba(255,255,255,.15);
+  border-bottom:none;
+}
+.min-val{
+  font-family:'Sora',sans-serif;
+  font-weight:700;
+  color:var(--vert3);
+}
+.min-val.or{color:var(--or)}
+
+/* Jauges transports */
+.transports-section{padding:16px 18px 0}
+.ts-title{
+  font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;
+  color:var(--gris);text-transform:uppercase;letter-spacing:.5px;
+  margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;
+}
+.ts-live{
+  display:flex;align-items:center;gap:4px;
+  font-size:.65rem;color:var(--vert);
+}
+.ts-dot{width:6px;height:6px;border-radius:50%;background:var(--vert);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.transport-card{
+  background:var(--blanc);
+  border:1.5px solid var(--bord);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:10px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.transport-card.mon-transport{
+  border-color:var(--or);
+}
+.transport-card.mon-transport::before{
+  content:'';position:absolute;
+  left:0;top:0;bottom:0;width:3px;
+  background:var(--or);
+}
+
+.tc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.tc-vehicle{font-family:'Sora',sans-serif;font-size:.88rem;font-weight:700}
+.tc-zone{font-size:.72rem;color:var(--gris2);margin-top:2px}
+.tc-pct-wrap{text-align:right}
+.tc-pct{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:900;color:var(--or);line-height:1;letter-spacing:-1px}
+.tc-pct.high{color:var(--vert)}
+.tc-pct-sub{font-size:.6rem;color:var(--gris2);margin-top:1px}
+
+.tc-track{background:#F0ECE6;border-radius:99px;height:10px;overflow:hidden;position:relative;margin-bottom:6px}
+.tc-fill{height:100%;background:linear-gradient(90deg,var(--or2),var(--or));border-radius:99px;transition:width 1.2s cubic-bezier(.34,1.56,.64,1)}
+.tc-fill.high{background:linear-gradient(90deg,var(--vert2),var(--vert3))}
+.tc-seuil{position:absolute;left:60%;top:-3px;bottom:-3px;width:1.5px;background:var(--vert);border-radius:2px;z-index:2}
+
+.tc-meta{display:flex;justify-content:space-between;font-size:.68rem;color:var(--gris2);margin-bottom:8px}
+
+.tc-my-badge{
+  display:flex;align-items:center;gap:6px;
+  background:var(--or3);border-radius:8px;
+  padding:7px 10px;margin-bottom:8px;
+}
+.tc-my-badge-txt{font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;color:var(--or2)}
+
+.tc-footer{display:flex;justify-content:space-between;align-items:center}
+.tc-chantiers{font-size:.72rem;color:var(--gris2)}
+.tc-chantiers b{color:var(--noir)}
+.tc-delai{
+  font-family:'Sora',sans-serif;font-size:.75rem;font-weight:700;
+  color:var(--noir);background:var(--fond);
+  border-radius:6px;padding:4px 8px;
+}
+.tc-delai.urgent{color:var(--vert);background:var(--vert2)}
+
+/* Impatient box */
+.impatient-box{
+  margin:0 18px 14px;
+  background:var(--noir);
+  border-radius:14px;
+  padding:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.ib-icon{font-size:1.5rem;flex-shrink:0}
+.ib-text{flex:1}
+.ib-title{font-family:'Sora',sans-serif;font-size:.82rem;font-weight:800;color:#fff;margin-bottom:3px}
+.ib-sub{font-size:.72rem;color:var(--gris2);line-height:1.4}
+
+/* Partager */
+.partager-box{
+  margin:0 18px 14px;
+  background:var(--vert2);
+  border:1.5px solid var(--vert3);
+  border-radius:12px;
+  padding:13px 16px;
+  display:flex;align-items:center;gap:10px;
+  cursor:pointer;
+}
+.pb-text{flex:1;font-size:.78rem;color:var(--vert);line-height:1.4}
+.pb-text b{font-family:'Sora',sans-serif;font-weight:700}
+.pb-btn{
+  background:var(--vert);color:#fff;border:none;
+  border-radius:8px;padding:8px 12px;
+  font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+
+/* ══════════════════════════════
+   ÉCRAN 2 — SUIVI
+══════════════════════════════ */
+.suivi-hero{background:var(--noir);padding:20px 18px 16px;position:relative;overflow:hidden}
+.suivi-hero::before{content:'';position:absolute;left:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(244,106,31,.1),transparent 70%);pointer-events:none}
+.suivi-code{font-family:'Sora',sans-serif;font-size:.65rem;font-weight:700;color:var(--or);letter-spacing:2.5px;margin-bottom:6px}
+.suivi-title{font-family:'Sora',sans-serif;font-size:1.15rem;font-weight:800;color:#fff;margin-bottom:4px}
+.suivi-zone{font-size:.78rem;color:var(--gris2)}
+
+.recap-eco{margin:16px 18px 0;background:var(--noir);border-radius:14px;padding:16px}
+.re-title{font-family:'Sora',sans-serif;font-size:.68rem;font-weight:700;color:var(--gris2);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.re-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.8rem;color:#bbb;border-bottom:1px solid var(--noir3)}
+.re-row:last-child{border-bottom:none}
+.re-row.gain{color:var(--vert3);font-family:'Sora',sans-serif;font-weight:700}
+.re-row.soft{color:#7DD9A8}
+.re-row.cross span:first-child{text-decoration:line-through;color:var(--gris2)}
+.re-total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;margin-top:6px;border-top:1px solid #333}
+.re-total-label{font-family:'Sora',sans-serif;font-size:.82rem;font-weight:700;color:#fff}
+.re-total-val{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:800;color:var(--vert3)}
+
+/* Confirm */
+.confirm-overlay{display:none;animation:sIn .3s ease}
+.confirm-overlay.on{display:block}
+.confirm-hero-s2{background:var(--vert);padding:32px 18px 24px;text-align:center}
+.confirm-check{width:64px;height:64px;background:rgba(255,255,255,.2);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 14px;animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.confirm-title{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:4px}
+.confirm-sub{font-size:.8rem;color:rgba(255,255,255,.75)}
+.code-box{margin:16px 18px;background:var(--blanc);border:2px dashed var(--or);border-radius:14px;padding:18px;text-align:center}
+.code-lbl{font-family:'Sora',sans-serif;font-size:.65rem;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.code-val{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:800;color:var(--or);letter-spacing:3px;margin-bottom:6px}
+.code-hint{font-size:.72rem;color:var(--gris2);margin-bottom:12px}
+.btn-copy{display:inline-flex;align-items:center;gap:5px;background:var(--or3);color:var(--or2);border:1.5px solid var(--or);border-radius:8px;padding:7px 14px;font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer}
+.notifs{margin:0 18px;display:flex;flex-direction:column;gap:8px}
+.notif-item{background:var(--blanc);border:1.5px solid var(--bord);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--vert);box-shadow:0 0 0 3px var(--vert2);flex-shrink:0}
+.notif-txt{font-size:.78rem;color:var(--noir);flex:1}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--noir);color:#fff;padding:11px 20px;border-radius:99px;font-family:'Sora',sans-serif;font-size:.78rem;font-weight:600;z-index:9999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;border:1px solid #333}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.sp{height:16px}
+
+/* ══════════════════════════════
+   LOADER SHEETS
+══════════════════════════════ */
+.sheets-loader{
+  position:fixed;inset:0;background:var(--noir);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;transition:opacity .4s ease;
+}
+.sheets-loader.fade{opacity:0;pointer-events:none}
+.sl-logo{font-family:'Sora',sans-serif;font-weight:800;font-size:2rem;color:#fff;letter-spacing:-1px;margin-bottom:8px}
+.sl-logo em{color:var(--or);font-style:normal}
+.sl-sub{font-size:.78rem;color:var(--gris2);margin-bottom:32px}
+.sl-spinner{width:36px;height:36px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--or);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sl-status{font-family:'Sora',sans-serif;font-size:.7rem;color:var(--gris2);letter-spacing:.5px}
+.sl-offline{background:rgba(244,106,31,.15);border:1px solid rgba(244,106,31,.3);border-radius:10px;padding:14px 18px;text-align:center;margin:16px;display:none}
+.sl-offline-title{font-family:'Sora',sans-serif;font-size:.88rem;font-weight:700;color:var(--or);margin-bottom:4px}
+.sl-offline-sub{font-size:.75rem;color:var(--gris2);line-height:1.5}
+.sl-btn-offline{margin-top:12px;background:var(--or);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-family:'Sora',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer}
+
+/* ══════════════════════════════
+   BANNIÈRE SLOGAN
+══════════════════════════════ */
+.slogan-banner{
+  background:var(--noir);
+  padding:0 18px 14px;
+  display:flex;gap:8px;
+}
+.slogan-pill{
+  flex:1;background:rgba(244,106,31,.12);
+  border:1px solid rgba(244,106,31,.25);
+  border-radius:10px;padding:10px 10px;
+  text-align:center;
+}
+.slogan-pill.vert{background:rgba(26,122,74,.12);border-color:rgba(26,122,74,.25)}
+.sp-pct{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:900;color:var(--or);line-height:1;letter-spacing:-1px}
+.slogan-pill.vert .sp-pct{color:var(--vert)}
+.sp-label{font-size:.6rem;color:rgba(255,255,255,.5);font-family:'Sora',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* ══════════════════════════════
+   CALCULATEUR A — ÉCRAN DÉDIÉ
+══════════════════════════════ */
+.calc-hero{
+  background:var(--noir);padding:20px 18px 16px;
+  position:relative;overflow:hidden;
+}
+.calc-hero::before{
+  content:'';position:absolute;right:-40px;top:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,106,31,.15),transparent 70%);
+  pointer-events:none;
+}
+.calc-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(244,106,31,.2);color:var(--or);
+  font-family:'Sora',sans-serif;font-size:.6rem;font-weight:700;
+  padding:3px 9px;border-radius:20px;text-transform:uppercase;
+  letter-spacing:1.2px;margin-bottom:8px;
+}
+.calc-h{font-family:'Sora',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;line-height:1.3;margin-bottom:3px}
+.calc-s{font-size:.78rem;color:var(--gris2)}
+
+.calc-body{padding:16px 18px 0}
+.calc-section{margin-bottom:16px}
+.calc-section-title{
+  font-family:'Sora',sans-serif;font-size:.65rem;font-weight:700;
+  color:var(--gris);text-transform:uppercase;letter-spacing:.5px;
+  margin-bottom:10px;
+}
+.calc-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;
+}
+.calc-field label{
+  font-family:'Sora',sans-serif;font-size:.62rem;font-weight:700;
+  color:var(--gris);text-transform:uppercase;letter-spacing:.4px;
+  display:block;margin-bottom:4px;
+}
+.calc-input{
+  width:100%;padding:10px 12px;border:1.5px solid var(--bord);
+  border-radius:10px;font-family:'Nunito',sans-serif;font-size:.88rem;
+  background:var(--blanc);color:var(--noir);outline:none;
+  transition:border-color .2s;
+}
+.calc-input:focus{border-color:var(--or)}
+.calc-select{
+  width:100%;padding:10px 12px;border:1.5px solid var(--bord);
+  border-radius:10px;font-family:'Nunito',sans-serif;font-size:.88rem;
+  background:var(--blanc);color:var(--noir);outline:none;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:32px;
+}
+
+/* Résultat calculateur */
+.calc-result{
+  background:var(--noir);border-radius:16px;
+  padding:18px;margin:0 18px 14px;
+  position:relative;overflow:hidden;
+}
+.calc-result::before{
+  content:'';position:absolute;left:-30px;bottom:-30px;
+  width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,106,31,.1),transparent 70%);
+  pointer-events:none;
+}
+.cr-title{font-family:'Sora',sans-serif;font-size:.65rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.cr-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.cr-bloc{background:rgba(255,255,255,.04);border-radius:10px;padding:12px}
+.cr-bloc-label{font-size:.62rem;color:rgba(255,255,255,.4);margin-bottom:4px;font-family:'Sora',sans-serif;font-weight:700;text-transform:uppercase}
+.cr-bloc-val{font-family:'Sora',sans-serif;font-size:.95rem;font-weight:800;color:rgba(255,255,255,.5);line-height:1}
+.cr-bloc.mit .cr-bloc-val{color:var(--vert3)}
+.cr-rows{border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.cr-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:.78rem;color:rgba(255,255,255,.5)}
+.cr-row.big{padding-top:12px;margin-top:4px;border-top:1px solid rgba(255,255,255,.12)}
+.cr-row.big span:first-child{font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:.88rem}
+.cr-row.big .cr-val{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:900;color:var(--or);letter-spacing:-1px}
+.cr-val{font-family:'Sora',sans-serif;font-weight:700;color:var(--vert3);font-size:.82rem}
+.cr-pcts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cr-pct-bloc{background:rgba(255,255,255,.04);border-radius:8px;padding:10px;text-align:center}
+.cr-pct-num{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:900;color:var(--or);letter-spacing:-1px;line-height:1}
+.cr-pct-bloc.vert .cr-pct-num{color:var(--vert3)}
+.cr-pct-label{font-size:.6rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;font-family:'Sora',sans-serif;font-weight:700}
+.cr-slogans{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.cr-slogan-check{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(26,122,74,.15);border:1px solid rgba(26,122,74,.25);
+  border-radius:8px;padding:7px 10px;font-family:'Sora',sans-serif;
+  font-size:.65rem;font-weight:700;color:var(--vert3);
+}
+.cr-slogan-check.warn{background:rgba(244,106,31,.1);border-color:rgba(244,106,31,.25);color:var(--or)}
+
+/* Indicateur chargement prix */
+.prix-source{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 18px;font-size:.65rem;color:var(--gris2);
+  font-family:'Sora',sans-serif;
+}
+.prix-dot{width:5px;height:5px;border-radius:50%;background:var(--vert);flex-shrink:0}
+.prix-dot.loading{background:var(--or);animation:pulse 1s infinite}
+.prix-dot.offline{background:var(--gris2)}
+
+</style>
+
+</head>
+<body>
+
+<!-- LOADER GOOGLE SHEETS -->
+<div class="sheets-loader" id="sheetsLoader">
+  <div class="sl-logo">Mit<em>sitsy</em></div>
+  <div class="sl-sub">Chargement des prix en cours…</div>
+  <div class="sl-spinner"></div>
+  <div class="sl-status" id="slStatus">Connexion au catalogue…</div>
+  <div class="sl-offline" id="slOffline">
+    <div class="sl-offline-title">⚠️ Mode hors ligne</div>
+    <div class="sl-offline-sub">Impossible de charger les derniers prix.<br>Les prix affichés sont les derniers disponibles.</div>
+    <button class="sl-btn-offline" onclick="startWithOffline()">Continuer quand même</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-back" id="hdrBack" onclick="goBack()">← Retour</div>
+  <div class="hdr-logo">Mit<em>sitsy</em></div>
+  <div class="hdr-step" id="hdrStep"><b>1</b> / 3</div>
+</div>
+
+<!-- ══════════════════════════════
+     ÉCRAN 0 — CALCULATEUR A
+══════════════════════════════ -->
+<div class="scr" id="s0">
+  <div class="calc-hero">
+    <div class="calc-tag">💡 Calculez vos économies</div>
+    <div class="calc-h">Combien allez-vous économiser avec Mitsitsy ?</div>
+    <div class="calc-s">Entrez votre projet — on calcule tout automatiquement</div>
+  </div>
+
+  <!-- Slogan pills dans hero calc -->
+  <div style="background:var(--noir);padding:0 18px 16px;display:flex;gap:8px">
+    <div class="slogan-pill" style="flex:1;background:rgba(244,106,31,.12);border:1px solid rgba(244,106,31,.25);border-radius:10px;padding:10px;text-align:center">
+      <div style="font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:900;color:var(--or);letter-spacing:-1px">−7%</div>
+      <div style="font-size:.6rem;color:rgba(255,255,255,.5);font-family:'Sora',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:2px">Sur matériaux</div>
+    </div>
+    <div class="slogan-pill" style="flex:1;background:rgba(26,122,74,.12);border:1px solid rgba(26,122,74,.25);border-radius:10px;padding:10px;text-align:center">
+      <div style="font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:900;color:var(--vert);letter-spacing:-1px">−60%</div>
+      <div style="font-size:.6rem;color:rgba(255,255,255,.5);font-family:'Sora',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:2px">Sur transport</div>
+    </div>
+    <div class="slogan-pill" style="flex:1;background:rgba(91,155,213,.12);border:1px solid rgba(91,155,213,.25);border-radius:10px;padding:10px;text-align:center">
+      <div style="font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:900;color:#5B9BD5;letter-spacing:-1px">0 Ar</div>
+      <div style="font-size:.6rem;color:rgba(255,255,255,.5);font-family:'Sora',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:2px">Déplacement</div>
+    </div>
+  </div>
+
+  <div class="calc-body">
+    <div class="calc-section">
+      <div class="calc-section-title">Votre projet</div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Valeur estimée panier (Ar)</label>
+          <input class="calc-input" id="cPanier" type="number" value="500000" min="0" oninput="runCalc()">
+        </div>
+        <div class="calc-field">
+          <label>Volume total (m³)</label>
+          <input class="calc-input" id="cVolume" type="number" value="3" min="0" step="0.5" oninput="runCalc()">
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label>Profil client</label>
+          <select class="calc-select" id="cProfil" onchange="runCalc()">
+            <option value="ouvrier">Ouvrier / Maçon</option>
+            <option value="menage">Ménage</option>
+            <option value="entrepreneur">Entrepreneur / PME</option>
+            <option value="promoteur">Promoteur immobilier</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Nb. sorties habituelles</label>
+          <select class="calc-select" id="cSorties" onchange="runCalc()">
+            <option value="1">1 sortie</option>
+            <option value="2" selected>2 sorties</option>
+            <option value="3">3 sorties</option>
+            <option value="4">4 sorties ou +</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Résultat dynamique -->
+  <div class="calc-result" id="calcResult" style="display:none">
+    <div class="cr-title">Votre simulation personnalisée</div>
+    <div class="cr-compare">
+      <div class="cr-bloc">
+        <div class="cr-bloc-label">Sans Mitsitsy</div>
+        <div class="cr-bloc-val" id="crSans">— Ar</div>
+      </div>
+      <div class="cr-bloc mit">
+        <div class="cr-bloc-label">Avec Mitsitsy</div>
+        <div class="cr-bloc-val" id="crAvec">— Ar</div>
+      </div>
+    </div>
+    <div class="cr-rows">
+      <div class="cr-row"><span>Économie matériaux (−7%)</span><span class="cr-val" id="crMat">—</span></div>
+      <div class="cr-row"><span>Transport mutualisé</span><span class="cr-val" id="crTrans">—</span></div>
+      <div class="cr-row"><span>Déplacements évités</span><span class="cr-val" id="crDeplac">—</span></div>
+      <div class="cr-row"><span>Temps récupéré</span><span class="cr-val" id="crTemps">—</span></div>
+      <div class="cr-row big">
+        <span>💰 Vous économisez</span>
+        <span class="cr-val" id="crTotal">— Ar</span>
+      </div>
+    </div>
+    <div class="cr-pcts">
+      <div class="cr-pct-bloc">
+        <div class="cr-pct-num" id="crPctMat">—</div>
+        <div class="cr-pct-label">Matériaux</div>
+      </div>
+      <div class="cr-pct-bloc vert">
+        <div class="cr-pct-num" id="crPctTrans">—</div>
+        <div class="cr-pct-label">Transport</div>
+      </div>
+    </div>
+    <div class="cr-slogans" id="crSlogans"></div>
+  </div>
+
+  <div class="cta">
+    <button class="btn-main" id="btnCommander" onclick="goToS1()" disabled>
+      Commander maintenant →
+    </button>
+    <button class="btn-ghost" onclick="goToS1()">Passer directement à la commande</button>
+  </div>
+  <div class="sp"></div>
+</div>
+
+
+<div class="scr" id="s1">
+  <!-- Indicateur source prix -->
+  <div class="prix-source">
+    <div class="prix-dot" id="prixDot"></div>
+    <span id="prixSourceTxt">Prix chargés depuis le catalogue</span>
+  </div>
+  <div class="intro">
+    <div class="intro-tag">🚛 Livraison groupée BTP</div>
+    <div class="intro-h">Commandez, on s'occupe du reste</div>
+    <div class="intro-s">Meilleur prix · Livraison organisée · Zéro déplacement</div>
+  </div>
+
+  <div class="fields">
+    <div class="field-row">
+      <div>
+        <label class="flabel">Prénom / Nom</label>
+        <input class="finput" id="fNom" type="text" placeholder="Rakoto Jean" oninput="updateBtn()">
+      </div>
+      <div>
+        <label class="flabel">Téléphone</label>
+        <input class="finput" id="fTel" type="tel" placeholder="034 XX XXX XX" oninput="updateBtn()">
+      </div>
+    </div>
+    <div class="zone-steps">
+      <label class="flabel">Commune</label>
+      <div class="zone-step" id="communeStep">
+        <input class="zone-search" id="communeSearch" type="text" placeholder="🔍 Rechercher votre commune…" autocomplete="off" oninput="filterCommunes()" onfocus="showCommuneDD()" onblur="setTimeout(()=>hideDD('communeDropdown'),200)">
+        <div class="zone-dropdown" id="communeDropdown"></div>
+      </div>
+      <div id="communeSelected" style="display:none">
+        <div class="zone-selected">
+          <span>📍</span>
+          <span class="zone-selected-txt" id="communeSelectedTxt"></span>
+          <span class="zone-clear" onclick="clearCommune()">✕</span>
+        </div>
+      </div>
+      <div id="fokontanyStep" style="display:none">
+        <label class="flabel">Fokontany</label>
+        <div class="zone-step">
+          <input class="zone-search" id="fokontanySearch" type="text" placeholder="🔍 Rechercher votre fokontany…" autocomplete="off" oninput="filterFokontany()" onfocus="showFokontanyDD()" onblur="setTimeout(()=>hideDD('fokontanyDropdown'),200)">
+          <div class="zone-dropdown" id="fokontanyDropdown"></div>
+        </div>
+        <div id="fokontanySelected" style="display:none">
+          <div class="zone-selected">
+            <span>📌</span>
+            <span class="zone-selected-txt" id="fokontanySelectedTxt"></span>
+            <span class="zone-clear" onclick="clearFokontany()">✕</span>
+          </div>
+          <div class="zone-badge">✓ Zone de livraison enregistrée</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="eco-bar">
+    <div>
+      <div class="eco-label">Vous économisez minimum</div>
+      <div class="eco-sub" id="ecoSub">Cochez vos matériaux</div>
+    </div>
+    <div style="text-align:right">
+      <div class="eco-total" id="ecoTotal">— Ar</div>
+      <div style="font-size:.62rem;color:rgba(255,255,255,.7)">garanti · transport + matériaux</div>
+    </div>
+  </div>
+
+  <div class="blocs">
+
+    <!-- BLOC 1 -->
+    <div class="bloc" id="bloc0">
+      <div class="bloc-head" onclick="toggleBloc(0)">
+        <span class="bloc-icon">🏗️</span><span class="bloc-name">Gros œuvre</span>
+        <span class="bloc-count" id="bc0"></span><span class="bloc-arrow">▾</span>
+      </div>
+      <div class="bloc-cats">
+        <div class="cat-item" id="cat_c01" data-bloc="0" data-vehicule="benne" data-type="inline" onclick="toggleCat('c01',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c01"></div><span class="cat-ico">🧱</span><div class="cat-info"><div class="cat-name">Ciment & liants</div><div class="cat-desc">Portland, prompt, chaux, mortier</div></div><div class="cat-eco off" id="eco_c01">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c01"><div class="art-title">Précisez vos besoins</div>
+            <div class="art-row"><div class="art-label">Ciment Portland 50kg<div class="art-unit">par sac</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">16 700 Ar<div class="art-price-market">18 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Ciment Portland 25kg<div class="art-unit">par sac</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">9 200 Ar<div class="art-price-market">9 900 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Chaux hydraulique 35kg<div class="art-unit">par sac</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">11 600 Ar<div class="art-price-market">12 500 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Mortier sec 25kg<div class="art-unit">par sac</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">7 400 Ar<div class="art-price-market">8 000 Ar</div></div></div>
+          </div>
+        </div>
+        <div class="cat-item" id="cat_c02" data-bloc="0" data-vehicule="plateau" data-type="inline" onclick="toggleCat('c02',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c02"></div><span class="cat-ico">⚙️</span><div class="cat-info"><div class="cat-name">Fer, acier & métal</div><div class="cat-desc">Fer à béton, treillis, profilés</div></div><div class="cat-eco off" id="eco_c02">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c02"><div class="art-title">Diamètre & quantité</div>
+            <div class="art-row"><div class="art-label">Fer à béton ø8 — 6m<div class="art-unit">par barre</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">3 260 Ar<div class="art-price-market">3 500 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Fer à béton ø10 — 6m<div class="art-unit">par barre</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">4 650 Ar<div class="art-price-market">5 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Fer à béton ø12 — 6m<div class="art-unit">par barre</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">6 700 Ar<div class="art-price-market">7 200 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Treillis soudé 2x3m<div class="art-unit">par panneau</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">28 000 Ar<div class="art-price-market">30 000 Ar</div></div></div>
+          </div>
+        </div>
+        <div class="cat-item" id="cat_c03" data-bloc="0" data-vehicule="benne" data-type="inline" onclick="toggleCat('c03',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c03"></div><span class="cat-ico">🪨</span><div class="cat-info"><div class="cat-name">Granulats & pierres</div><div class="cat-desc">Sable, gravier, cailloux, latérite</div></div><div class="cat-eco off" id="eco_c03">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c03"><div class="art-title">Type & volume</div>
+            <div class="art-row"><div class="art-label">Sable fin<div class="art-unit">par m³</div></div><input class="art-qty" type="number" placeholder="0" min="0" step="0.5" oninput="updateEco()"><div class="art-price">46 500 Ar<div class="art-price-market">50 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Gravier 5/15<div class="art-unit">par m³</div></div><input class="art-qty" type="number" placeholder="0" min="0" step="0.5" oninput="updateEco()"><div class="art-price">55 800 Ar<div class="art-price-market">60 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Latérite<div class="art-unit">par m³</div></div><input class="art-qty" type="number" placeholder="0" min="0" step="0.5" oninput="updateEco()"><div class="art-price">18 600 Ar<div class="art-price-market">20 000 Ar</div></div></div>
+          </div>
+        </div>
+        <div class="cat-item" id="cat_c04" data-bloc="0" data-vehicule="benne" data-type="inline" onclick="toggleCat('c04',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c04"></div><span class="cat-ico">🧊</span><div class="cat-info"><div class="cat-name">Briques & parpaings</div><div class="cat-desc">Parpaings, briques, hourdis</div></div><div class="cat-eco off" id="eco_c04">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c04"><div class="art-title">Type & quantité</div>
+            <div class="art-row"><div class="art-label">Parpaing 20cm<div class="art-unit">par unité</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">1 860 Ar<div class="art-price-market">2 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Parpaing 15cm<div class="art-unit">par unité</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">1 490 Ar<div class="art-price-market">1 600 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Brique pleine<div class="art-unit">par unité</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">280 Ar<div class="art-price-market">300 Ar</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOC 2 -->
+    <div class="bloc" id="bloc1">
+      <div class="bloc-head" onclick="toggleBloc(1)">
+        <span class="bloc-icon">🪵</span><span class="bloc-name">Structure & couverture</span>
+        <span class="bloc-count" id="bc1"></span><span class="bloc-arrow">▾</span>
+      </div>
+      <div class="bloc-cats">
+        <div class="cat-item" id="cat_c05" data-bloc="1" data-vehicule="plateau" data-type="inline" onclick="toggleCat('c05',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c05"></div><span class="cat-ico">🪵</span><div class="cat-info"><div class="cat-name">Bois & charpente</div><div class="cat-desc">Madriers, chevrons, voliges</div></div><div class="cat-eco off" id="eco_c05">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c05"><div class="art-title">Section & quantité</div>
+            <div class="art-row"><div class="art-label">Madrier 5x10cm — 4m<div class="art-unit">par pièce</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">9 300 Ar<div class="art-price-market">10 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Chevron 5x7cm — 4m<div class="art-unit">par pièce</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">5 580 Ar<div class="art-price-market">6 000 Ar</div></div></div>
+          </div>
+        </div>
+        <div class="cat-item" id="cat_c06" data-bloc="1" data-vehicule="plateau" data-type="inline" onclick="toggleCat('c06',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c06"></div><span class="cat-ico">🏗️</span><div class="cat-info"><div class="cat-name">Couverture & toiture</div><div class="cat-desc">Tôles, tuiles, faîtières</div></div><div class="cat-eco off" id="eco_c06">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c06"><div class="art-title">Type & quantité</div>
+            <div class="art-row"><div class="art-label">Tôle galvanisée 3m<div class="art-unit">par unité</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">12 090 Ar<div class="art-price-market">13 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Tuile béton<div class="art-unit">par unité</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">930 Ar<div class="art-price-market">1 000 Ar</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOC 3 -->
+    <div class="bloc" id="bloc2">
+      <div class="bloc-head" onclick="toggleBloc(2)">
+        <span class="bloc-icon">🏠</span><span class="bloc-name">Finitions & équipements</span>
+        <span class="bloc-count" id="bc2"></span><span class="bloc-arrow">▾</span>
+      </div>
+      <div class="bloc-cats">
+        <div class="cat-item" id="cat_c08" data-bloc="2" data-vehicule="fourgon" data-type="drawer" data-drawer="d_portes" onclick="toggleCat('c08',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c08"></div><span class="cat-ico">🚪</span><div class="cat-info"><div class="cat-name">Portes & fenêtres</div><div class="cat-desc">Bois, métal, PVC</div></div><div class="cat-eco off" id="eco_c08">−7% garanti</div></div>
+        </div>
+        <div class="cat-item" id="cat_c09" data-bloc="2" data-vehicule="fourgon" data-type="drawer" data-drawer="d_carrelage" onclick="toggleCat('c09',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c09"></div><span class="cat-ico">🔲</span><div class="cat-info"><div class="cat-name">Carrelage & revêtements</div><div class="cat-desc">Format, colle, joints</div></div><div class="cat-eco off" id="eco_c09">−7% garanti</div></div>
+        </div>
+        <div class="cat-item" id="cat_c10" data-bloc="2" data-vehicule="pickup" data-type="inline" onclick="toggleCat('c10',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c10"></div><span class="cat-ico">🎨</span><div class="cat-info"><div class="cat-name">Peinture & enduits</div><div class="cat-desc">Int/ext, crépi, résine</div></div><div class="cat-eco off" id="eco_c10">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c10"><div class="art-title">Type & quantité</div>
+            <div class="art-row"><div class="art-label">Peinture intérieure 20L<div class="art-unit">par seau</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">55 800 Ar<div class="art-price-market">60 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Peinture extérieure 20L<div class="art-unit">par seau</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">65 100 Ar<div class="art-price-market">70 000 Ar</div></div></div>
+          </div>
+        </div>
+        <div class="cat-item" id="cat_c11" data-bloc="2" data-vehicule="fourgon" data-type="drawer" data-drawer="d_plomberie" onclick="toggleCat('c11',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c11"></div><span class="cat-ico">🔧</span><div class="cat-info"><div class="cat-name">Plomberie & sanitaire</div><div class="cat-desc">Tuyaux, robinetterie, WC</div></div><div class="cat-eco off" id="eco_c11">−7% garanti</div></div>
+        </div>
+        <div class="cat-item" id="cat_c12" data-bloc="2" data-vehicule="moto" data-type="inline" onclick="toggleCat('c12',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c12"></div><span class="cat-ico">⚡</span><div class="cat-info"><div class="cat-name">Électricité</div><div class="cat-desc">Câbles, gaines, prises</div></div><div class="cat-eco off" id="eco_c12">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c12"><div class="art-title">Matériel électrique</div>
+            <div class="art-row"><div class="art-label">Câble 2x1.5mm — 100m<div class="art-unit">par rouleau</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">74 400 Ar<div class="art-price-market">80 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Tableau électrique 8 postes<div class="art-unit">par unité</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">37 200 Ar<div class="art-price-market">40 000 Ar</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOC 4 -->
+    <div class="bloc" id="bloc3">
+      <div class="bloc-head" onclick="toggleBloc(3)">
+        <span class="bloc-icon">🔨</span><span class="bloc-name">Outillage & divers</span>
+        <span class="bloc-count" id="bc3"></span><span class="bloc-arrow">▾</span>
+      </div>
+      <div class="bloc-cats">
+        <div class="cat-item" id="cat_c13" data-bloc="3" data-vehicule="moto" data-type="inline" onclick="toggleCat('c13',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c13"></div><span class="cat-ico">🔨</span><div class="cat-info"><div class="cat-name">Outillage & quincaillerie</div><div class="cat-desc">Clous, vis, marteaux, bâches</div></div><div class="cat-eco off" id="eco_c13">−7% garanti</div></div>
+          <div class="cat-articles" id="arts_c13"><div class="art-title">Articles</div>
+            <div class="art-row"><div class="art-label">Clous 80mm<div class="art-unit">par kg</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">5 580 Ar<div class="art-price-market">6 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Marteau 500g<div class="art-unit">par unité</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">9 300 Ar<div class="art-price-market">10 000 Ar</div></div></div>
+            <div class="art-row"><div class="art-label">Brouette<div class="art-unit">par unité</div></div><input class="art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="art-price">55 800 Ar<div class="art-price-market">60 000 Ar</div></div></div>
+          </div>
+        </div>
+        <div class="cat-item" id="cat_c14" data-bloc="3" data-vehicule="moto" data-type="inline" onclick="toggleCat('c14',event)">
+          <div class="cat-head"><div class="cat-cb" id="cb_c14"></div><span class="cat-ico">📦</span><div class="cat-info"><div class="cat-name">Divers / Autre</div><div class="cat-desc">Précisez votre besoin</div></div><div class="cat-eco off" id="eco_c14">À préciser</div></div>
+          <div class="cat-articles" id="arts_c14"><div class="art-title">Décrivez votre besoin</div>
+            <textarea style="width:100%;padding:10px 12px;border:1.5px solid var(--bord);border-radius:10px;font-family:'Nunito',sans-serif;font-size:.85rem;resize:none;height:80px;outline:none;margin-top:4px" placeholder="Ex : 50m de grillage, colle carrelage spéciale…" oninput="updateEco()"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cta">
+    <button class="btn-main" id="btnCmd" onclick="btnCmdTap()">
+      ⬆ Manque : prénom · téléphone · zone de livraison
+    </button>
+    <button class="btn-ghost">Commander par téléphone</button>
+  </div>
+  <div class="sp"></div>
+</div>
+
+<!-- ══════════════════════════════
+     MICRO-ÉCRAN — GARANTIES + JAUGES
+══════════════════════════════ -->
+<div class="scr" id="sMicro">
+
+  <!-- HERO 3 GARANTIES -->
+  <div class="garanties-hero">
+    <div class="garanties-row">
+      <div class="garantie-bloc">
+        <div class="g-pct">−7%</div>
+        <div class="g-label">Sur vos matériaux</div>
+        <div class="g-tag">GARANTI</div>
+      </div>
+      <div class="garantie-bloc vert">
+        <div class="g-pct">−60%</div>
+        <div class="g-label">Sur le transport</div>
+        <div class="g-tag">JUSQU'À</div>
+      </div>
+      <div class="garantie-bloc bleu">
+        <div class="g-pct" id="gDeplacement">−Xh</div>
+        <div class="g-label">Déplacements évités</div>
+        <div class="g-tag">GAGNÉES</div>
+      </div>
+    </div>
+
+    <!-- MINIMUM GARANTI -->
+    <div class="min-card">
+      <div class="min-card-title">Votre économie minimum garantie</div>
+      <div class="min-row">
+        <span>Rabais matériaux −7%</span>
+        <span class="min-val">−<span id="minRabais">—</span> Ar</span>
+      </div>
+      <div class="min-row">
+        <span>Transport estimé (part)</span>
+        <span class="min-val or">−<span id="minTrans">—</span> Ar</span>
+      </div>
+      <div class="min-row">
+        <span style="text-decoration:line-through;opacity:.5">Prix matériaux solo</span>
+        <span style="opacity:.4;font-size:.72rem"><span id="minSolo">—</span> Ar</span>
+      </div>
+      <div class="min-row total">
+        <span>💰 MINIMUM GARANTI</span>
+        <span class="min-val">−<span id="minTotal">—</span> Ar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPATIENT BOX -->
+  <div class="impatient-box">
+    <div class="ib-icon">⚡</div>
+    <div class="ib-text">
+      <div class="ib-title">Vous êtes pressé ?</div>
+      <div class="ib-sub">Confirmez maintenant — le −7% matériaux est acquis immédiatement. Le transport part dès que le camion est prêt.</div>
+    </div>
+  </div>
+
+  <!-- JAUGES TRANSPORTS -->
+  <div class="transports-section">
+    <div class="ts-title">
+      <span>Transports disponibles dans votre zone</span>
+      <div class="ts-live"><div class="ts-dot"></div> En direct</div>
+    </div>
+    <div id="transportsList"></div>
+  </div>
+
+  <!-- PARTAGER -->
+  <div class="partager-box" onclick="partager()">
+    <div class="pb-text">
+      <b>Invitez d'autres chantiers</b> de votre zone — le camion se remplit plus vite et tout le monde économise plus sur le transport.
+    </div>
+    <button class="pb-btn">📤 Partager</button>
+  </div>
+
+  <div class="cta">
+    <button class="btn-main" onclick="goToS2()">
+      ✓ Confirmer ma commande — <span id="btnMontant">—</span> Ar économisés
+    </button>
+    <button class="btn-ghost" onclick="goBack()">← Modifier ma commande</button>
+  </div>
+  <div class="sp"></div>
+</div>
+
+<!-- DRAWERS -->
+<div class="drawer-overlay" id="d_portes" onclick="closeDrawer('d_portes',event)">
+  <div class="drawer">
+    <div class="drawer-handle"></div>
+    <div class="drawer-title">🚪 Portes & fenêtres</div>
+    <div class="drawer-sub">Précisez dimensions et matériaux</div>
+    <div class="drawer-note">📐 Notre équipe vous confirmera la disponibilité selon vos dimensions.</div>
+    <div class="drawer-section">
+      <div class="drawer-section-title">Portes</div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Porte bois pleine 90x210cm<div class="drawer-art-unit">par unité</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">186 000 Ar</div></div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Porte métal sécurité 90x210cm<div class="drawer-art-unit">par unité</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">279 000 Ar</div></div>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-section-title">Fenêtres</div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Fenêtre bois 100x120cm<div class="drawer-art-unit">par unité</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">93 000 Ar</div></div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Fenêtre aluminium 100x120cm<div class="drawer-art-unit">par unité</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">139 500 Ar</div></div>
+    </div>
+    <button class="btn-drawer-close" onclick="closeDrawer('d_portes',null)">✓ Valider</button>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="d_carrelage" onclick="closeDrawer('d_carrelage',event)">
+  <div class="drawer">
+    <div class="drawer-handle"></div>
+    <div class="drawer-title">🔲 Carrelage & revêtements</div>
+    <div class="drawer-sub">Format et surface à couvrir</div>
+    <div class="drawer-section">
+      <div class="drawer-section-title">Carrelage sol</div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Carrelage 30x30cm<div class="drawer-art-unit">par m²</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">9 300 Ar</div></div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Carrelage 40x40cm<div class="drawer-art-unit">par m²</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">13 950 Ar</div></div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Colle carrelage 25kg<div class="drawer-art-unit">par sac</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">14 880 Ar</div></div>
+    </div>
+    <button class="btn-drawer-close" onclick="closeDrawer('d_carrelage',null)">✓ Valider</button>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="d_plomberie" onclick="closeDrawer('d_plomberie',event)">
+  <div class="drawer">
+    <div class="drawer-handle"></div>
+    <div class="drawer-title">🔧 Plomberie & sanitaire</div>
+    <div class="drawer-sub">Tuyaux, raccords, sanitaires</div>
+    <div class="drawer-section">
+      <div class="drawer-section-title">Tuyauterie</div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Tuyau PVC ø32 — 3m<div class="drawer-art-unit">par barre</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">5 580 Ar</div></div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Tuyau PVC ø100 — 3m<div class="drawer-art-unit">par barre</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">18 600 Ar</div></div>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-section-title">Sanitaires</div>
+      <div class="drawer-art-row"><div class="drawer-art-label">WC à poser complet<div class="drawer-art-unit">par unité</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">139 500 Ar</div></div>
+      <div class="drawer-art-row"><div class="drawer-art-label">Cuve d'eau 1000L<div class="drawer-art-unit">par unité</div></div><input class="drawer-art-qty" type="number" placeholder="0" min="0" oninput="updateEco()"><div class="drawer-art-price">279 000 Ar</div></div>
+    </div>
+    <button class="btn-drawer-close" onclick="closeDrawer('d_plomberie',null)">✓ Valider</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     ÉCRAN 2 — SUIVI
+══════════════════════════════ -->
+<div class="scr" id="s2">
+  <div id="s2Wait">
+    <div class="suivi-hero">
+      <div class="suivi-code" id="suiviCode">MTS-2026-0042</div>
+      <div class="suivi-title">Commande confirmée ✓</div>
+      <div class="suivi-zone" id="suiviZone">📍 —</div>
+    </div>
+
+    <!-- Jauges dans écran 2 aussi -->
+    <div class="transports-section" id="s2Transports" style="padding-top:14px"></div>
+
+    <div class="recap-eco">
+      <div class="re-title">Vos économies confirmées</div>
+      <div class="re-row cross"><span>Prix matériaux solo marché</span><span id="reSolo">—</span></div>
+      <div class="re-row gain"><span>Rabais matériaux −7% garanti</span><span id="reRabais">—</span></div>
+      <div class="re-row gain"><span>Transport mutualisé</span><span id="reTrans">—</span></div>
+      <div class="re-row soft"><span>Déplacements évités</span><span id="reDeplac">—</span></div>
+      <div class="re-total">
+        <span class="re-total-label">💰 Total minimum garanti</span>
+        <span class="re-total-val" id="reTotal">—</span>
+      </div>
+    </div>
+
+    <div style="padding:14px 18px">
+      <div style="background:var(--or3);border:1.5px solid var(--or4);border-radius:12px;padding:13px 15px;font-size:.78rem;color:var(--or2);line-height:1.6">
+        📱 <strong>SMS de confirmation envoyé.</strong> Vous recevrez une alerte dès que votre livraison est déclenchée.
+      </div>
+    </div>
+
+    <div class="partager-box" style="margin:0 18px 14px" onclick="partager()">
+      <div class="pb-text"><b>Partagez votre code</b> — plus le camion se remplit, plus vous économisez sur le transport.</div>
+      <button class="pb-btn">📤 <span id="shareCode">—</span></button>
+    </div>
+
+    <div style="padding:0 18px 32px">
+      <button class="btn-ghost" onclick="simulConfirm()">Simuler déclenchement livraison →</button>
+    </div>
+  </div>
+
+  <div class="confirm-overlay" id="s2Confirm">
+    <div class="confirm-hero-s2">
+      <div class="confirm-check">🚛</div>
+      <div class="confirm-title">Livraison déclenchée !</div>
+      <div class="confirm-sub">Votre commande est en route vers vous</div>
+    </div>
+    <div class="code-box">
+      <div class="code-lbl">Votre code de suivi</div>
+      <div class="code-val" id="confirmCode">—</div>
+      <div class="code-hint">Gardez ce code pour suivre votre livraison</div>
+      <button class="btn-copy" onclick="copyCode()">📋 Copier le code</button>
+    </div>
+    <div class="notifs">
+      <div class="notif-item"><span style="font-size:1rem">💬</span><span class="notif-txt">SMS de déclenchement envoyé sur votre téléphone</span><div class="notif-dot"></div></div>
+      <div class="notif-item"><span style="font-size:1rem">🚛</span><span class="notif-txt">Transporteur notifié — livraison en cours d'organisation</span><div class="notif-dot"></div></div>
+    </div>
+    <div class="cta">
+      <button class="btn-main" onclick="restart()">← Nouvelle commande</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// MITSITSY v5 — CORRIGÉ (26 bugs + 9 incohérences)
+// ══════════════════════════════════════════════════════
+
+// ── CONFIG GOOGLE SHEETS ──
+const SHEETS_CONFIG = {
+  SHEET_ID: '18fLiZUdjTAZOmaA1pk5Vu1kZTmr0uvsLMz3Q1xJSEPw',
+  APPS_SCRIPT_URL: 'VOTRE_APPS_SCRIPT_URL', // ← Remplacer par l'URL Apps Script déployé
+  ONGLET_CATALOGUE: 'CATALOGUE_MASTER',
+  ONGLET_ZONES: 'ZONES_TRANSPORT',
+  ONGLET_PARAMS: 'PARAMETRES_MARGE',
+};
+
+// ── PARAMÈTRES TRANSPORT (identiques Excel ZONES_TRANSPORT) ──
+let PARAMS = {
+  coutKm: 1200,
+  capaciteCamion: 12,
+  fraisFixesTournee: 25000,
+  margeTransport: 0.25,
+  coutTransportSoloM3: 65000,
+  coutDeplacementSortie: 8000,
+  nbSortiesMoyen: 2.5,
+  valeurHeureOuvrier: 12000,
+  valeurHeureCadre: 35000,
+  tempsOrgMoyen: 3,
+  // Modèle sans dépôt : fournisseurs livrent directement aux chantiers
+  distMoyFournisseur: 6, // km moyen entre les entrepôts fournisseurs (tous dans Analamanga)
+};
+
+// ── TABLE DES DISTANCES PAR COMMUNE (km depuis dépôt) ──
+// Distance client depuis zone centrale Analamanga (fournisseurs → commune client)
+// Modèle sans dépôt : le transporteur part chez le fournisseur, pas d'un dépôt Mitsitsy
+const DISTANCES_KM = {
+  // Antananarivo intra-muros
+  'Antananarivo I':   4,
+  'Antananarivo II':  5,
+  'Antananarivo III': 6,
+  'Antananarivo IV':  7,
+  'Antananarivo V':   6,
+  'Antananarivo VI':  8,
+  // Périphérie proche
+  'Ambohimangakely':  9,
+  'Tanjombato':       9,
+  'Ampitatafika':     10,
+  'Alakamisy-Fenoarivo': 11,
+  'Talatamaty':       12,
+  'Ivato':            13,
+  // Périphérie moyenne
+  'Sabotsy-Namehana': 12,
+  'Ambohidratrimo':   15,
+  'Mahitsy':          22,
+  'Manjakandriana':   28,
+  // Périphérie éloignée
+  'Miarinarivo':      85,
+  'Arivonimamo':      55,
+  'Ankazobe':         75,
+  'Anjozorobe':       95,
+};
+
+// ── CATALOGUE (chargé depuis Sheets ou fallback hardcodé) ──
+let CATALOGUE = {};
+let PRIX_SOURCE = 'fallback';
+let PRIX_DATE = null;
+
+// ── ZONES ANALAMANGA ──
+const ZONES = {
+  "Antananarivo I":["Ambanidia","Ambatovinaky","Faravohitra","Isoraka","Mahamasina Nord","Mahamasina Sud","Analakely","Antaninarenina","Tsaralalana"],
+  "Antananarivo II":["Ankadifotsy","Ankazomanga","Behoririka","Isotry","Marohoho","Soarano","Tsiadana"],
+  "Antananarivo III":["Ambohimiandra","Ampandrana Est","Ampandrana Ouest","Ankadimbahoaka","Ankorondrano","Antohomadinika"],
+  "Antananarivo IV":["Ambodivona","Ambohipo","Ankadivato","Antanimena","Imerinafovoany","Ivandry","Mandroseza"],
+  "Antananarivo V":["Ambohijanaka","Ampasanimalo","Anjanahary","Manjakaray","Nanisana","Tsimbazaza"],
+  "Antananarivo VI":["Ambohitrakanga","Bemasoandro","Fenoarivo","Itaosy","Tanjombato"],
+  "Ambohimangakely":["Ambohimangakely","Ambohitrolomahitsy","Ankadibe","Anosiala","Antehiroka","Fieferana","Masindray"],
+  "Manjakandriana":["Manjakandriana","Ambohibary","Ambohitrony","Ambatolaona","Anjepy","Mantasoa"],
+  "Sabotsy-Namehana":["Sabotsy-Namehana","Ambohitraina","Amboniloha","Antanetibe","Manandriana"],
+  "Ambohidratrimo":["Ambohidratrimo","Ambatomirahavavy","Anosy-Avaratra","Mahabo","Talata-Volonondry","Tsiafahy"],
+  "Ivato":["Ivato","Ambohimasina","Ambohimandry","Ilafy","Imerintsiatosika","Ivory"],
+  "Alakamisy-Fenoarivo":["Alakamisy-Fenoarivo","Ambalavao","Andoharanofotsy","Anosizato Est","Anosizato Ouest"],
+  "Ampitatafika":["Ampitatafika","Ambohimanarina","Andranonahoatra","Ankadiefajoro","Bongatsara"],
+  "Talatamaty":["Talatamaty","Ambatofotsy","Ambohidrapeto","Ankaraobato","Tsarahonenana"],
+  "Tanjombato":["Tanjombato","Ambavahadimitafo","Ambodirano","Andranomahery","Anosibe"],
+  "Mahitsy":["Mahitsy","Ambatofotsy Atsinanana","Ambohijafy","Ambohimanjaka","Antaninandro","Mahereza"],
+  "Miarinarivo":["Miarinarivo","Ampefy","Analavory","Soavinandriana"],
+  "Arivonimamo":["Arivonimamo","Ambohidanerana","Ambohimasina","Imerintsiatosika Atsinanana"],
+  "Ankazobe":["Ankazobe","Ambohitromby","Fihaonana","Tsaramasoandro"],
+  "Anjozorobe":["Anjozorobe","Ambatolaona","Ambohibary Avaradrano","Marotsipoy","Sadabe"],
+};
+
+// ── MOCK TRANSPORTS ──
+const MOCK_TRANSPORTS = {
+  benne:  {label:'🚚 Camion benne 5–10T', pct:73, chantiers:3, delai:"Demain matin", lourd:true},
+  plateau:{label:'🚛 Camion plateau 3–5T', pct:58, chantiers:2, delai:"Demain matin", lourd:true},
+  fourgon:{label:'🚐 Fourgonnette',        pct:45, chantiers:2, delai:"Aujourd'hui",  lourd:false},
+  pickup: {label:'🛻 Pick-up',             pct:35, chantiers:1, delai:"Aujourd'hui",  lourd:false},
+  moto:   {label:'🛵 Moto coursier',       pct:82, chantiers:4, delai:"Aujourd'hui",  lourd:false},
+};
+
+// ── COÛT TRANSPORT PAR CATÉGORIE (forfait de base, ajusté par zone) ──
+// Basé sur les poids typiques × coût/m³ solo — ajusté dynamiquement par commune
+const TRANS_BASE = {c01:48000,c02:62000,c03:35000,c04:54000,c05:40000,c06:22000,c07:18000,c08:30000,c09:25000,c10:15000,c11:20000,c12:12000,c13:8000,c14:5000};
+
+// ── STATE ──
+let selectedCommune = '';
+let selectedFokontany = '';
+let checkedCats = new Set();
+let currentCode = '';
+// BUG#1+2 FIX: drawerData persiste les quantités validées {drawerId:[{qty,prix,market}]}
+const drawerData = {};
+
+// Objet commande — maintenant réellement rempli avant soumission
+const commande = {
+  nom:'', telephone:'',
+  commune:'', fokontany:'',
+  categories:{},
+};
+
+// ── CALCUL TRANSPORT (modèle sans dépôt) ──
+// Les fournisseurs préparent dans leurs entrepôts.
+// Le transporteur fait la tournée : fournisseur A → chantier 1 → fournisseur B → chantier 2 → ...
+// Distance = somme des stops fournisseurs (avg 5–12km dans Tana) + distance vers la commune client
+// Formule : (distFourn + distClient) × coutKm × 2 × marge / capacite × volume
+function calcTransportZone(volume) {
+  const distClient = DISTANCES_KM[selectedCommune] || 10;
+  // Distance moyenne fournisseur→point de collecte (fournisseurs tous dans Analamanga)
+  const distFourn = PARAMS.distMoyFournisseur || 6;
+  const distTotale = distFourn + distClient;
+  const coutTournee = (distTotale * PARAMS.coutKm) + PARAMS.fraisFixesTournee;
+  const coutAvecMarge = coutTournee * (1 + PARAMS.margeTransport);
+  // Mutualisé : divisé par capacité, multiplié par volume livré
+  return Math.round(coutAvecMarge / PARAMS.capaciteCamion * volume);
+}
+
+// Transport solo = client loue seul un véhicule depuis le fournisseur (l'ancien modèle douloureux)
+function calcTransportZoneSolo(volume) {
+  const distClient = DISTANCES_KM[selectedCommune] || 10;
+  const distFourn = PARAMS.distMoyFournisseur || 6;
+  // Solo : aller-retour complet fournisseur→client, pas mutualisé, pas optimisé
+  const distAR = (distFourn + distClient) * 2;
+  return volume > 0
+    ? Math.round(distAR * PARAMS.coutKm * (1 + PARAMS.margeTransport))
+    : Math.round(distAR * PARAMS.coutKm * 1.3); // forfait mini sans volume
+}
+
+// ── MULTIPLICATEUR DE DISTANCE pour TRANS_BASE ──
+function getDistMultiplier() {
+  const distClient = DISTANCES_KM[selectedCommune] || 10;
+  const distFourn = PARAMS.distMoyFournisseur || 6;
+  // Distance totale normalisée par rapport à 16km (6 fourn + 10 client référence)
+  return Math.max(0.5, Math.min(3.0, (distFourn + distClient) / 16));
+}
+
+// ══════════════════════════════════════════════════════
+// CHARGEMENT GOOGLE SHEETS
+// ══════════════════════════════════════════════════════
+async function loadFromSheets() {
+  const loader = document.getElementById('sheetsLoader');
+  const status = document.getElementById('slStatus');
+  const offline = document.getElementById('slOffline');
+
+  if (SHEETS_CONFIG.SHEET_ID === 'VOTRE_SHEET_ID_ICI') {
+    status.textContent = 'Mode démonstration — prix intégrés';
+    PRIX_SOURCE = 'demo';
+    PRIX_DATE = new Date().toLocaleDateString('fr-FR');
+    await sleep(800);
+    hideLoader();
+    return;
+  }
+
+  try {
+    status.textContent = 'Connexion au catalogue…';
+    const url = buildSheetsURL(SHEETS_CONFIG.ONGLET_CATALOGUE);
+    const res = await fetchWithTimeout(url, 6000);
+    if (!res.ok) throw new Error('Réponse invalide');
+    const csv = await res.text();
+    status.textContent = 'Lecture des prix…';
+    await sleep(300);
+    parseCatalogueCSV(csv);
+    PRIX_SOURCE = 'sheets';
+    PRIX_DATE = new Date().toLocaleDateString('fr-FR');
+    try { localStorage.setItem('mitsitsy_prix', JSON.stringify({data:CATALOGUE, date:PRIX_DATE})); } catch(e){}
+    status.textContent = `✓ ${Object.keys(CATALOGUE).length} produits chargés`;
+    await sleep(500);
+    hideLoader();
+  } catch(err) {
+    try {
+      const cached = JSON.parse((()=>{try{return localStorage.getItem('mitsitsy_prix')}catch(e){return null}})() || 'null');
+      if (cached && cached.data) {
+        CATALOGUE = cached.data;
+        PRIX_SOURCE = 'cache';
+        PRIX_DATE = cached.date;
+        status.textContent = `⚡ Prix en cache du ${PRIX_DATE}`;
+        await sleep(600);
+        hideLoader();
+        return;
+      }
+    } catch(e2){}
+    status.textContent = 'Hors ligne — prix de démonstration';
+    PRIX_SOURCE = 'fallback';
+    offline.style.display = 'block';
+    document.querySelector('.sl-spinner').style.display = 'none';
+  }
+}
+
+function buildSheetsURL(sheetName) {
+  // URL CSV directe publiée — plus fiable que gviz/tq
+  return 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRrDmSyZLkv9mLJbvYibegEwdivZxif1fN2q_0xX5cHgliUNbo54voq8hEPDiBxudp0fEX09889yFpc/pub?gid=874861245&single=true&output=csv';
+}
+
+async function fetchWithTimeout(url, ms) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms);
+  try { return await fetch(url, {signal:ctrl.signal}); }
+  finally { clearTimeout(t); }
+}
+
+function parseCatalogueCSV(csv) {
+  const lines = csv.trim().split('\n');
+  // BUG#22 FIX: skip 2 header rows (titre + en-têtes colonnes)
+  for (let i = 2; i < lines.length; i++) {
+    const cols = parseCSVLine(lines[i]);
+    if (!cols[0] || !cols[0].startsWith('BTP-')) continue;
+    const code = cols[0].replace(/"/g,'').trim();
+    const prixMarche = parseAriary(cols[5]);
+    const prixMitsitsy = parseAriary(cols[6]);
+    if (code && prixMarche > 0) {
+      CATALOGUE[code] = {
+        nom: cols[2].replace(/"/g,'').trim(),
+        nomMg: cols[3].replace(/"/g,'').trim(),
+        unite: cols[4].replace(/"/g,'').trim(),
+        prixMarche,
+        // BUG#21 FIX: si col G vide, calculer −7% garanti comme fallback
+        prixMitsitsy: prixMitsitsy > 0 ? Math.min(prixMitsitsy, Math.round(prixMarche * 0.93)) : Math.round(prixMarche * 0.93),
+      };
+    }
+  }
+}
+
+// BUG#5 FIX: parseCSVLine robuste — gère les guillemets et virgules dans les valeurs
+function parseCSVLine(line) {
+  const result = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') {
+      if (inQ && line[i+1] === '"') { cur += '"'; i++; } // guillemet échappé ""
+      else inQ = !inQ;
+    } else if (c === ',' && !inQ) { result.push(cur); cur = ''; }
+    else cur += c;
+  }
+  result.push(cur);
+  return result;
+}
+
+function parseAriary(str) {
+  if (!str) return 0;
+  return parseInt(str.replace(/[^0-9]/g,'')) || 0;
+}
+
+function startWithOffline() {
+  PRIX_SOURCE = 'fallback';
+  hideLoader();
+}
+
+function hideLoader() {
+  const loader = document.getElementById('sheetsLoader');
+  loader.classList.add('fade');
+  setTimeout(() => { loader.style.display='none'; }, 450);
+  updatePrixIndicator();
+  showScreen('s0');
+  runCalc();
+}
+
+function updatePrixIndicator() {
+  const dot = document.getElementById('prixDot');
+  const txt = document.getElementById('prixSourceTxt');
+  if (!dot || !txt) return;
+  if (PRIX_SOURCE === 'sheets') {
+    dot.className = 'prix-dot';
+    txt.textContent = `Prix à jour — ${PRIX_DATE}`;
+  } else if (PRIX_SOURCE === 'cache') {
+    dot.className = 'prix-dot';
+    dot.style.background = '#F59E0B';
+    txt.textContent = `Prix en cache du ${PRIX_DATE}`;
+  } else {
+    dot.className = 'prix-dot offline';
+    txt.textContent = 'Mode démonstration — prix indicatifs';
+  }
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ══════════════════════════════════════════════════════
+// CALCULATEUR A — ÉCRAN S0
+// ══════════════════════════════════════════════════════
+const VALEUR_HEURE = { ouvrier:12000, menage:18000, entrepreneur:30000, promoteur:50000 };
+
+function runCalc() {
+  const panier = parseFloat(document.getElementById('cPanier').value) || 0;
+  const volume = parseFloat(document.getElementById('cVolume').value) || 0;
+  const profil = document.getElementById('cProfil').value;
+  const sorties = parseInt(document.getElementById('cSorties').value) || 2;
+
+  if (panier <= 0 && volume <= 0) {
+    document.getElementById('calcResult').style.display = 'none';
+    document.getElementById('btnCommander').disabled = true;
+    return;
+  }
+
+  const valHeure = VALEUR_HEURE[profil] || 12000;
+
+  // ── SANS MITSITSY ──
+  const matSolo = panier;
+  // Transport solo = louer un véhicule chez le fournisseur pour aller chercher soi-même
+  const transpSolo = calcTransportZoneSolo(volume > 0 ? volume : panier / 200000);
+  const deplSolo = sorties * PARAMS.coutDeplacementSortie;
+  const tempsSolo = PARAMS.tempsOrgMoyen * valHeure;
+  const totalSans = matSolo + transpSolo + deplSolo + tempsSolo;
+
+  // ── AVEC MITSITSY ──
+  const matMit = Math.round(panier * 0.93);
+  // BUG#4(transport) FIX: utilise la distance réelle de la zone sélectionnée
+  const transpMit = volume > 0 ? calcTransportZone(volume) : Math.round(panier * 0.06);
+  const totalAvec = matMit + transpMit;
+
+  // ── ÉCONOMIES ──
+  const ecoMat = matSolo - matMit;
+  const ecoTrans = (transpSolo + deplSolo) - transpMit;
+  const ecoTotal = totalSans - totalAvec;
+
+  const pctMat = panier > 0 ? Math.round((ecoMat / panier) * 100) : 0;
+  // BUG#7 FIX: supprimer le || true — afficher le vrai % calculé
+  const pctTrans = (transpSolo + deplSolo) > 0
+    ? Math.round((ecoTrans / (transpSolo + deplSolo)) * 100) : 0;
+
+  document.getElementById('calcResult').style.display = 'block';
+  document.getElementById('crSans').textContent = fmt(totalSans) + ' Ar';
+  document.getElementById('crAvec').textContent = fmt(totalAvec) + ' Ar';
+  document.getElementById('crMat').textContent = '−' + fmt(ecoMat) + ' Ar';
+  document.getElementById('crTrans').textContent = '−' + fmt(Math.max(0,ecoTrans)) + ' Ar';
+  document.getElementById('crDeplac').textContent = sorties + ' trajet' + (sorties > 1 ? 's' : '') + ' évité' + (sorties > 1 ? 's' : '');
+  document.getElementById('crTemps').textContent = PARAMS.tempsOrgMoyen + 'h récupérées';
+  document.getElementById('crTotal').textContent = '−' + fmt(Math.max(0,ecoTotal)) + ' Ar';
+  document.getElementById('crPctMat').textContent = '−' + pctMat + '%';
+  document.getElementById('crPctTrans').textContent = '−' + pctTrans + '%';
+
+  const slogans = document.getElementById('crSlogans');
+  const ok7 = pctMat >= 7;
+  const ok60 = pctTrans >= 60;
+  slogans.innerHTML = `
+    <div class="cr-slogan-check ${ok7 ? '' : 'warn'}">
+      ${ok7 ? '✅' : '⚡'} −7% garanti vs quincaillerie locale
+    </div>
+    <div class="cr-slogan-check ${ok60 ? '' : 'warn'}">
+      ${ok60 ? '✅' : '⚡'} Livraison mutualisée depuis fournisseur −${pctTrans}%
+    </div>
+    <div class="cr-slogan-check">
+      ✅ Accès aux grands fournisseurs sans véhicule ni attente
+    </div>`;
+
+  document.getElementById('btnCommander').disabled = false;
+}
+
+// ══════════════════════════════════════════════════════
+// ZONE (communes / fokontany)
+// ══════════════════════════════════════════════════════
+function filterCommunes(){
+  const q = document.getElementById('communeSearch').value.toLowerCase().trim();
+  const dd = document.getElementById('communeDropdown');
+  const list = Object.keys(ZONES).filter(c=>c.toLowerCase().includes(q));
+  if(!q||!list.length){dd.classList.remove('on');return}
+  dd.innerHTML = list.map(c=>`<div class="zone-opt" onmousedown="selectCommune('${c}')">${c.replace(new RegExp(q,'gi'),m=>`<b>${m}</b>`)}</div>`).join('');
+  dd.classList.add('on');
+}
+function showCommuneDD(){if(document.getElementById('communeSearch').value)filterCommunes();}
+function filterFokontany(){
+  const q = document.getElementById('fokontanySearch').value.toLowerCase().trim();
+  const dd = document.getElementById('fokontanyDropdown');
+  const list = (ZONES[selectedCommune]||[]).filter(f=>f.toLowerCase().includes(q));
+  if(!list.length){dd.classList.remove('on');return}
+  dd.innerHTML = list.map(f=>`<div class="zone-opt" onmousedown="selectFokontany('${f}')">${f.replace(new RegExp(q,'gi'),m=>`<b>${m}</b>`)}</div>`).join('');
+  dd.classList.add('on');
+}
+function showFokontanyDD(){
+  const list = ZONES[selectedCommune]||[];
+  const dd = document.getElementById('fokontanyDropdown');
+  const q = document.getElementById('fokontanySearch').value;
+  if(!q){dd.innerHTML=list.map(f=>`<div class="zone-opt" onmousedown="selectFokontany('${f}')">${f}</div>`).join('');dd.classList.add('on');}
+  else filterFokontany();
+}
+function hideDD(id){document.getElementById(id).classList.remove('on')}
+function selectCommune(c){
+  selectedCommune=c;
+  document.getElementById('communeStep').style.display='none';
+  document.getElementById('communeSelected').style.display='block';
+  document.getElementById('communeSelectedTxt').textContent=c;
+  document.getElementById('fokontanyStep').style.display='block';
+  document.getElementById('fokontanySearch').value='';
+  document.getElementById('fokontanySelected').style.display='none';
+  selectedFokontany='';
+  // Recalculer avec la vraie distance de zone
+  runCalc();
+  updateEco();
+  updateBtn();
+}
+function clearCommune(){
+  selectedCommune='';selectedFokontany='';
+  document.getElementById('communeSearch').value='';
+  document.getElementById('communeStep').style.display='block';
+  document.getElementById('communeSelected').style.display='none';
+  document.getElementById('fokontanyStep').style.display='none';
+  runCalc();
+  updateBtn();
+}
+function selectFokontany(f){
+  selectedFokontany=f;
+  document.getElementById('fokontanySearch').style.display='none';
+  document.getElementById('fokontanySelected').style.display='block';
+  document.getElementById('fokontanySelectedTxt').textContent=f;
+  updateBtn();
+}
+function clearFokontany(){
+  selectedFokontany='';
+  document.getElementById('fokontanySearch').style.display='block';
+  document.getElementById('fokontanySearch').value='';
+  document.getElementById('fokontanySelected').style.display='none';
+  updateBtn();
+}
+
+// ══════════════════════════════════════════════════════
+// BLOCS & CATÉGORIES
+// ══════════════════════════════════════════════════════
+function toggleBloc(i){document.getElementById('bloc'+i).classList.toggle('open')}
+
+// BUG#1+2 FIX: toggleCat refondu — drawers validés seulement après closeDrawer
+function toggleCat(id,e){
+  if(e){
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+    if(e.target.closest('.cat-articles')||e.target.closest('.drawer'))return;
+  }
+  const el=document.getElementById('cat_'+id);
+  const type=el.dataset.type;
+  const wasOn=el.classList.contains('on');
+  if(type==='drawer'){
+    if(!wasOn){
+      openDrawer(el.dataset.drawer);
+      el.dataset.pending='1';
+      return; // ne pas cocher avant validation du drawer
+    } else {
+      // Décocher : nettoyer les données persistées
+      el.classList.remove('on');
+      delete drawerData[el.dataset.drawer];
+      checkedCats.delete(id);
+    }
+  } else {
+    el.classList.toggle('on');
+    const on=el.classList.contains('on');
+    if(on)checkedCats.add(id);else checkedCats.delete(id);
+  }
+  const on=el.classList.contains('on');
+  document.getElementById('cb_'+id).textContent=on?'✓':'';
+  const eco=document.getElementById('eco_'+id);
+  if(eco)eco.classList.toggle('off',!on);
+  updateBlocCount(el.dataset.bloc);
+  updateEco();updateBtn();
+}
+
+function updateBlocCount(blocId){
+  const b=document.getElementById('bloc'+blocId);
+  const n=b.querySelectorAll('.cat-item.on').length;
+  const badge=document.getElementById('bc'+blocId);
+  badge.textContent=n+' sélectionné'+(n>1?'s':'');
+  badge.classList.toggle('on',n>0);
+  b.classList.toggle('has-checked',n>0);
+}
+
+// ══════════════════════════════════════════════════════
+// DRAWERS
+// ══════════════════════════════════════════════════════
+function openDrawer(id){document.getElementById(id).classList.add('on');document.body.style.overflow='hidden'}
+
+// BUG#1+2 FIX: closeDrawer valide les quantités et active la cat seulement si qty>0
+function closeDrawer(id,e){
+  if(e&&e.target!==document.getElementById(id))return;
+  document.getElementById(id).classList.remove('on');
+  document.body.style.overflow='';
+  const catEl=document.querySelector(`[data-drawer="${id}"]`);
+  if(catEl){
+    const catId=catEl.id.replace('cat_','');
+    const items=[];
+    document.getElementById(id).querySelectorAll('.drawer-art-row').forEach(row=>{
+      const inp=row.querySelector('.drawer-art-qty');
+      const qty=parseFloat(inp?.value)||0;
+      if(qty>0){
+        const pEl=row.querySelector('.drawer-art-price');
+        const p=pEl?parseInt((pEl.childNodes[0]?.textContent||'').replace(/[^0-9]/g,''))||0:0;
+        const m=Math.round(p/0.93);
+        items.push({qty,prix:p,market:m});
+      }
+    });
+    if(items.length>0){
+      drawerData[id]=items;
+      catEl.classList.add('on');
+      checkedCats.add(catId);
+      document.getElementById('cb_'+catId).textContent='✓';
+      const eco=document.getElementById('eco_'+catId);
+      if(eco)eco.classList.remove('off');
+    } else {
+      catEl.classList.remove('on');
+      checkedCats.delete(catId);
+      document.getElementById('cb_'+catId).textContent='';
+      const eco=document.getElementById('eco_'+catId);
+      if(eco)eco.classList.add('off');
+      delete drawerData[id];
+    }
+    delete catEl.dataset.pending;
+    updateBlocCount(catEl.dataset.bloc);
+  }
+  updateEco();updateBtn();
+}
+
+// ══════════════════════════════════════════════════════
+// CALCUL ÉCO (commande)
+// ══════════════════════════════════════════════════════
+// BUG#2 FIX: calcEco utilise drawerData pour les catégories drawer (pas le DOM global)
+// BUG#4(transport) FIX: TRANS_BASE ajusté par multiplicateur de distance zone
+function calcEco(){
+  let totalMarket=0,totalMit=0,totalTransSolo=0,count=0;
+  const distMult=getDistMultiplier();
+
+  function readPrice(el){
+    if(!el) return 0;
+    for(const node of el.childNodes){
+      if(node.nodeType===3){
+        const v=parseInt(node.textContent.replace(/[^0-9]/g,''))||0;
+        if(v>0) return v;
+      }
+    }
+    return 0;
+  }
+  function readMarket(el){
+    if(!el) return 0;
+    return parseInt(el.textContent.replace(/[^0-9]/g,''))||0;
+  }
+
+  checkedCats.forEach(id=>{
+    const el=document.getElementById('cat_'+id);
+    if(!el)return;
+    count++;
+    const type=el.dataset.type;
+    if(type==='drawer'){
+      // BUG#2 FIX: lire depuis drawerData uniquement, pas le DOM global
+      const dId=el.dataset.drawer;
+      const items=drawerData[dId]||[];
+      items.forEach(item=>{
+        totalMit+=item.prix*item.qty;
+        totalMarket+=item.market*item.qty;
+      });
+    } else {
+      el.querySelectorAll('.art-qty').forEach(inp=>{
+        const qty=parseFloat(inp.value)||0;
+        if(qty>0){
+          const row=inp.closest('.art-row');
+          if(row){
+            const pEl=row.querySelector('.art-price');
+            const mEl=row.querySelector('.art-price-market');
+            if(pEl){
+              const p=readPrice(pEl);
+              const m=mEl?readMarket(mEl):Math.round(p/0.93);
+              totalMit+=p*qty;
+              totalMarket+=m*qty;
+            }
+          }
+        }
+      });
+    }
+    // BUG#4(transport) FIX: coût transport ajusté par distance réelle de la commune
+    totalTransSolo+=(TRANS_BASE[id]||0)*distMult;
+  });
+
+  const transMin=Math.round(totalTransSolo*0.40);
+  const ecoTrans=totalTransSolo-transMin;
+  const rabais=Math.max(0,totalMarket-totalMit);
+  const total=rabais+ecoTrans;
+  const deplacements=Math.min(count,5);
+  return{totalMarket,totalMit,rabais,totalTransSolo,transMin,ecoTrans,total,deplacements,count};
+}
+
+function updateEco(){
+  const e=calcEco();
+  document.getElementById('ecoTotal').textContent=e.total>0?fmt(e.total)+' Ar':'— Ar';
+  document.getElementById('ecoSub').textContent=e.count>0?e.count+' catégorie'+(e.count>1?'s':'')+' cochée'+(e.count>1?'s':''):'Cochez vos matériaux';
+}
+
+// ══════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════
+function btnCmdTap(){
+  const nom=document.getElementById('fNom').value.trim();
+  const tel=document.getElementById('fTel').value.trim();
+  const ok=nom&&tel&&selectedCommune&&selectedFokontany&&checkedCats.size>0;
+  if(ok){ goToMicro(); return; }
+  if(!nom){
+    document.getElementById('fNom').focus();
+    document.getElementById('fNom').scrollIntoView({behavior:'smooth',block:'center'});
+    shakeField('fNom');
+  } else if(!tel){
+    document.getElementById('fTel').focus();
+    document.getElementById('fTel').scrollIntoView({behavior:'smooth',block:'center'});
+    shakeField('fTel');
+  } else if(!selectedCommune||!selectedFokontany){
+    document.getElementById('communeSearch').scrollIntoView({behavior:'smooth',block:'center'});
+    document.getElementById('communeSearch').focus();
+  } else if(checkedCats.size===0){
+    document.getElementById('bloc0').scrollIntoView({behavior:'smooth',block:'center'});
+    showToast('⬆ Cochez au moins une catégorie de matériaux');
+  }
+}
+
+function shakeField(id){
+  const el=document.getElementById(id);
+  el.style.borderColor='var(--or)';
+  el.style.animation='shake .4s ease';
+  setTimeout(()=>{el.style.animation='';el.style.borderColor='';},500);
+}
+
+function updateBtn(){
+  const nom=document.getElementById('fNom').value.trim();
+  const tel=document.getElementById('fTel').value.trim();
+  // Validation téléphone malgache — tous opérateurs
+  // Airtel: 032, 033, 037, 038 | Orange: 034 | Telma: 031, 036, 020 (fixe)
+  const telNorm = tel.replace(/[\s\-\.]/g,'');
+  const telOk = tel && /^(0(20|3[12346789])\d{7}|0[32834]\d{7})$/.test(telNorm);
+  const ok=nom&&telOk&&selectedCommune&&selectedFokontany&&checkedCats.size>0;
+  const btn=document.getElementById('btnCmd');
+  if(ok){
+    btn.innerHTML='Voir mes transports disponibles →';
+    btn.style.background='';
+    btn.style.color='';
+    btn.style.border='';
+    btn.style.boxShadow='';
+  } else {
+    const manque=[];
+    if(!nom) manque.push('prénom');
+    if(!tel) manque.push('téléphone');
+    else if(!telOk) manque.push('n° invalide');
+    if(!selectedCommune||!selectedFokontany) manque.push('zone');
+    if(checkedCats.size===0) manque.push('catégorie');
+    btn.innerHTML='⬆ Manque : '+manque.join(' · ');
+    btn.style.background='var(--noir2)';
+    btn.style.color='var(--gris2)';
+    btn.style.boxShadow='none';
+    btn.style.border='1.5px solid var(--bord)';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+// DÉMARRAGE
+// ══════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('fNom').addEventListener('input', updateBtn);
+  document.getElementById('fTel').addEventListener('input', updateBtn);
+  loadFromSheets();
+});
+
+function goToS1(){
+  showScreen('s1');
+  document.getElementById('hdrStep').innerHTML='<b>2</b> / 3';
+  document.getElementById('hdrBack').classList.add('on');
+}
+
+function goToMicro(){
+  const e=calcEco();
+  // BUG#5(commande) FIX: remplir l'objet commande avant de naviguer
+  commande.nom=document.getElementById('fNom').value.trim();
+  commande.telephone=document.getElementById('fTel').value.trim();
+  commande.commune=selectedCommune;
+  commande.fokontany=selectedFokontany;
+  commande.categories={};
+  checkedCats.forEach(id=>{
+    const el=document.getElementById('cat_'+id);
+    const name=el?.querySelector('.cat-name')?.textContent||id;
+    const type=el?.dataset.type;
+    if(type==='drawer'){
+      const items=drawerData[el.dataset.drawer]||[];
+      commande.categories[id]={name,items};
+    } else {
+      const items=[];
+      el?.querySelectorAll('.art-qty').forEach(inp=>{
+        const qty=parseFloat(inp.value)||0;
+        if(qty>0){
+          const label=inp.closest('.art-row')?.querySelector('.art-label')?.childNodes[0]?.textContent?.trim()||'';
+          const prix=parseInt(inp.closest('.art-row')?.querySelector('.art-price')?.childNodes[0]?.textContent?.replace(/[^0-9]/g,'')||'0');
+          items.push({label,qty,prix});
+        }
+      });
+      commande.categories[id]={name,items};
+    }
+  });
+  document.getElementById('gDeplacement').textContent='−'+e.deplacements+'h+';
+  document.getElementById('minRabais').textContent=fmt(e.rabais);
+  document.getElementById('minTrans').textContent=fmt(e.ecoTrans);
+  document.getElementById('minSolo').textContent=fmt(e.totalMarket);
+  document.getElementById('minTotal').textContent=fmt(e.total);
+  document.getElementById('btnMontant').textContent=fmt(e.total);
+  // BUG#4(jauge) FIX: nettoyer les jaugeTargets avant de reconstruire
+  window._jaugeTargets={};
+  buildTransports('transportsList', true);
+  showScreen('sMicro');
+  document.getElementById('hdrStep').innerHTML='<b>→</b>';
+  setTimeout(()=>animTransports('transportsList'),350);
+}
+
+function goToS2(){
+  const e=calcEco();
+  const ts = Date.now().toString(36).toUpperCase().slice(-4);
+  const rnd = Math.random().toString(36).toUpperCase().slice(2,5);
+  currentCode = 'MTS-' + ts + '-' + rnd;
+  document.getElementById('suiviCode').textContent=currentCode;
+  document.getElementById('suiviZone').textContent='📍 '+selectedFokontany+', '+selectedCommune;
+  document.getElementById('confirmCode').textContent=currentCode;
+  document.getElementById('shareCode').textContent=currentCode;
+  document.getElementById('reSolo').textContent=fmt(e.totalMarket)+' Ar';
+  document.getElementById('reRabais').textContent='−'+fmt(e.rabais)+' Ar';
+  document.getElementById('reTrans').textContent='−'+fmt(e.ecoTrans)+' Ar';
+  document.getElementById('reDeplac').textContent=e.deplacements+' trajet'+(e.deplacements>1?'s':'')+' évité'+(e.deplacements>1?'s':'');
+  document.getElementById('reTotal').textContent='−'+fmt(e.total)+' Ar';
+  window._jaugeTargets={};
+  buildTransports('s2Transports', false);
+  showScreen('s2');
+  document.getElementById('s2Wait').style.display='block';
+  document.getElementById('s2Confirm').classList.remove('on');
+  document.getElementById('hdrStep').innerHTML='<b>3</b> / 3';
+  setTimeout(()=>animTransports('s2Transports'),350);
+  // Envoi commande vers Google Sheets via Apps Script
+  sendCommande(e);
+}
+
+async function sendCommande(e){
+  if(SHEETS_CONFIG.APPS_SCRIPT_URL === 'VOTRE_APPS_SCRIPT_URL') return; // pas encore configuré
+
+  const payload = {
+    type: 'commande',
+    code: currentCode,
+    horodatage: new Date().toISOString(),
+    nom: commande.nom,
+    telephone: commande.telephone,
+    commune: selectedCommune,
+    fokontany: selectedFokontany,
+    categories: [...checkedCats].join(', '),
+    montantMarche: e.totalMarket,
+    montantMitsitsy: e.totalMit,
+    rabaisMateriaux: e.rabais,
+    economieTransport: e.ecoTrans,
+    economieTotal: e.total,
+    sourcePrix: PRIX_SOURCE,
+  };
+
+  try {
+    await fetch(SHEETS_CONFIG.APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors', // Apps Script exige no-cors
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    // no-cors → on ne peut pas lire la réponse, mais la requête part
+    console.log('✅ Commande envoyée :', currentCode);
+  } catch(err) {
+    // Échec silencieux — la commande est déjà confirmée côté client
+    console.warn('⚠️ Envoi Sheets échoué :', err.message);
+  }
+}
+
+// BUG#3 FIX: goBack affiche le bon numéro d'étape en s1→s0
+function goBack(){
+  const screens = ['s0','s1','sMicro','s2'];
+  const active = screens.find(id=>document.getElementById(id).classList.contains('on'));
+  if(active==='s1'){
+    showScreen('s0');
+    document.getElementById('hdrStep').innerHTML='<b>1</b> / 3';
+    document.getElementById('hdrBack').classList.remove('on');
+  } else if(active==='sMicro'){
+    showScreen('s1');
+    document.getElementById('hdrStep').innerHTML='<b>2</b> / 3';
+    document.getElementById('hdrBack').classList.add('on');
+  } else if(active==='s2'){
+    showScreen('sMicro');
+    document.getElementById('hdrStep').innerHTML='<b>→</b>';
+    document.getElementById('hdrBack').classList.add('on');
+  }
+}
+
+function showScreen(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+// BUG#8 FIX: restart() remet tout l'état à zéro
+function restart(){
+  // Reset state
+  selectedCommune='';
+  selectedFokontany='';
+  checkedCats.clear();
+  currentCode='';
+  Object.keys(drawerData).forEach(k=>delete drawerData[k]);
+  commande.nom=''; commande.telephone=''; commande.commune=''; commande.fokontany=''; commande.categories={};
+  // Reset form fields
+  const nom=document.getElementById('fNom'); if(nom)nom.value='';
+  const tel=document.getElementById('fTel'); if(tel)tel.value='';
+  // Reset zone selectors
+  const communeSearch=document.getElementById('communeSearch');
+  if(communeSearch)communeSearch.value='';
+  const communeStep=document.getElementById('communeStep');
+  if(communeStep)communeStep.style.display='block';
+  const communeSelected=document.getElementById('communeSelected');
+  if(communeSelected)communeSelected.style.display='none';
+  const fokontanyStep=document.getElementById('fokontanyStep');
+  if(fokontanyStep)fokontanyStep.style.display='none';
+  // Reset all category checkboxes
+  document.querySelectorAll('.cat-item').forEach(el=>{
+    el.classList.remove('on');
+    delete el.dataset.pending;
+    const id=el.id.replace('cat_','');
+    const cb=document.getElementById('cb_'+id);
+    if(cb)cb.textContent='';
+    const eco=document.getElementById('eco_'+id);
+    if(eco)eco.classList.add('off');
+  });
+  // Reset drawer inputs
+  document.querySelectorAll('.drawer-art-qty, .art-qty').forEach(inp=>inp.value='');
+  // Reset bloc counts
+  document.querySelectorAll('.bloc-count').forEach(el=>{el.textContent='';el.classList.remove('on');});
+  document.querySelectorAll('.bloc').forEach(el=>el.classList.remove('has-checked'));
+  // Reset jauges
+  window._jaugeTargets={};
+  // UI
+  updateBtn();
+  updateEco();
+  showScreen('s0');
+  document.getElementById('hdrStep').innerHTML='<b>1</b> / 3';
+  document.getElementById('hdrBack').classList.remove('on');
+}
+
+// ══════════════════════════════════════════════════════
+// JAUGES TRANSPORTS
+// ══════════════════════════════════════════════════════
+// BUG#6 FIX: afficher jusqu'à 3 transports (plus réaliste), pas seulement 2
+function buildTransports(containerId, showBadge){
+  const container=document.getElementById(containerId);
+  if(!container)return;
+  const vMap={};
+  checkedCats.forEach(id=>{
+    const el=document.getElementById('cat_'+id);
+    if(!el)return;
+    const v=el.dataset.vehicule;
+    const name=el.querySelector('.cat-name')?.textContent||'';
+    if(!vMap[v])vMap[v]=[];
+    vMap[v].push(name);
+  });
+  const shown=Object.entries(vMap).slice(0,3);
+  container.innerHTML='';
+  shown.forEach(([key,cats],i)=>{
+    const t=MOCK_TRANSPORTS[key]||{label:'🚚 Véhicule',pct:60,chantiers:2,delai:'Demain',lourd:false};
+    const isHigh=t.pct>=70;
+    const badgeHtml=showBadge?`<div class="tc-my-badge"><span>✓</span><span class="tc-my-badge-txt">Vos matériaux rejoignent ce transport : ${cats.join(', ')}</span></div>`:'';
+    const delaiClass=!t.lourd?'urgent':'';
+    container.insertAdjacentHTML('beforeend',`
+      <div class="transport-card mon-transport">
+        <div class="tc-head">
+          <div>
+            <div class="tc-vehicle">${t.label}</div>
+            <div class="tc-zone">📍 ${selectedFokontany||'Votre zone'} · ${selectedCommune||''}</div>
+          </div>
+          <div class="tc-pct-wrap">
+            <div class="tc-pct ${isHigh?'high':''}" id="tcp_${containerId}_${i}">0%</div>
+            <div class="tc-pct-sub">du camion</div>
+          </div>
+        </div>
+        <div class="tc-track">
+          <div class="tc-fill ${isHigh?'high':''}" id="tcf_${containerId}_${i}" style="width:0%"></div>
+          <div class="tc-seuil"></div>
+        </div>
+        <div class="tc-meta">
+          <span>0%</span><span>Seuil déclenchement : 60%</span><span>100%</span>
+        </div>
+        ${badgeHtml}
+        <div class="tc-footer">
+          <div class="tc-chantiers"><b>${t.chantiers}</b> chantier${t.chantiers>1?'s':''} · D'autres rejoignent</div>
+          <div class="tc-delai ${delaiClass}">${t.delai}</div>
+        </div>
+      </div>`);
+    // BUG#4(jauge) FIX: clé unique incluant containerId pour éviter collisions
+    if(!window._jaugeTargets)window._jaugeTargets={};
+    window._jaugeTargets[`${containerId}_${i}`]=t.pct;
+  });
+}
+
+function animTransports(containerId){
+  if(!window._jaugeTargets)return;
+  Object.entries(window._jaugeTargets).forEach(([key,pct])=>{
+    if(!key.startsWith(containerId+'_'))return;
+    const fill=document.getElementById('tcf_'+key);
+    const label=document.getElementById('tcp_'+key);
+    if(fill&&label){fill.style.width=pct+'%';label.textContent=pct+'%';}
+  });
+}
+
+// ══════════════════════════════════════════════════════
+// CONFIRM & PARTAGE
+// ══════════════════════════════════════════════════════
+function simulConfirm(){
+  document.getElementById('s2Wait').style.display='none';
+  document.getElementById('s2Confirm').classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function copyCode(){
+  navigator.clipboard?.writeText(currentCode).catch(()=>{});
+  showToast('✓ Code copié !');
+}
+
+function partager(){
+  const txt=`🚛 Mitsitsy — Rejoignez notre commande groupée à ${selectedFokontany||'votre zone'} !\nCode : ${currentCode||'MTS-2026-XXXX'}\nÉconomisez −7% sur vos matériaux + transport mutualisé.\nmitsitsy.mg`;
+  if(navigator.share){navigator.share({title:'Mitsitsy',text:txt}).catch(()=>{})}
+  else{navigator.clipboard?.writeText(txt).catch(()=>{});showToast('📋 Lien copié — partagez sur Messenger !')}
+}
+
+// ══════════════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════════════
+function fmt(n){
+  if(!isFinite(n)||isNaN(n)||n<0) return '0';
+  return Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\s]/g,' ');
+}
+
+let _toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>t.classList.remove('on'),2800);
+}
+</script>
+</body>
+</html>
+
